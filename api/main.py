@@ -83,9 +83,9 @@ Multi-agent orchestration with LangGraph, streaming, and context-aware memory.
 ## Authentication
 All endpoints (except /health) require Bearer token authentication.
 
-**Default token for testing:** `devkey`
+Set `DEV_AUTH_TOKEN` in your environment.
 
-Click the **Authorize** button and enter: `Bearer devkey`
+Click the **Authorize** button and enter: `Bearer <your-token>`
 """,
     version="1.0.0",
     lifespan=lifespan,
@@ -165,7 +165,7 @@ async def root():
         "status": "running",
         "docs": "/docs",
         "health": "/health",
-        "auth": "Use 'Bearer devkey' for testing"
+        "auth": "Use 'Bearer <your-token>'"
     }
 
 

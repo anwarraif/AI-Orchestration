@@ -234,25 +234,25 @@ RESULTS: 9/9 passed
 ```
 Question 1
 curl -N -X POST "http://localhost:8000/v1/chat/stream" ^
-  -H "Authorization: Bearer devkey" ^
+  -H "Authorization: Bearer <your-token>" ^
   -H "Content-Type: application/json" ^
   -d "{\"sessionId\":\"cmd_test1\",\"userId\":\"user11\",\"prompt\":\"What is AI?\"}"
 
 Question 2 (different topic)
 curl -N -X POST "http://localhost:8000/v1/chat/stream" ^
-  -H "Authorization: Bearer devkey" ^
+  -H "Authorization: Bearer <your-token>" ^
   -H "Content-Type: application/json" ^
   -d "{\"sessionId\":\"cmd_test2\",\"userId\":\"user1\",\"prompt\":\"Explain quantum computing\"}"
 
 Question 3 (context test)
 curl -N -X POST "http://localhost:8000/v1/chat/stream" ^
-  -H "Authorization: Bearer devkey" ^
+  -H "Authorization: Bearer <your-token>" ^
   -H "Content-Type: application/json" ^
   -d "{\"sessionId\":\"cmd_test3\",\"userId\":\"user1\",\"prompt\":\"My favorite color is blue\"}"
 
 Question 3 (Testing Memory)
 curl -N -X POST "http://localhost:8000/v1/chat/stream" ^
-  -H "Authorization: Bearer devkey" ^
+  -H "Authorization: Bearer <your-token>" ^
   -H "Content-Type: application/json" ^
   -d "{\"sessionId\":\"cmd_test3\",\"userId\":\"user1\",\"prompt\":\"What color did I say?\"}"
 
@@ -269,7 +269,7 @@ curl http://localhost:8000/health
 #### **Stream Chat**
 ```bash
 curl -N -X POST http://localhost:8000/v1/chat/stream \
-  -H "Authorization: Bearer devkey" \
+  -H "Authorization: Bearer <your-token>" \
   -H "Content-Type: application/json" \
   -d '{
     "sessionId": "test1",
@@ -292,8 +292,8 @@ Stream chat response with SSE.
 
 **Headers:**
 ```
-token : devkey
-authorization: Bearer devkey
+token : <your-token>
+authorization: Bearer <your-token>
 Content-Type: application/json
 ```
 
@@ -528,7 +528,7 @@ cp .env.example .env
 
 # 3. IMPORTANT: Change MongoDB URI for local development
 # In .env, set:
-MONGO_URI=mongodb://admin:admin123@localhost:27017
+MONGO_URI=mongodb://<user>:<password>@localhost:27017
 # (Note: "localhost" instead of "mongodb")
 
 # 4. Set your OpenAI API key
@@ -549,7 +549,7 @@ docker-compose ps mongodb
 # Expected: "Up (healthy)"
 
 # Test MongoDB connection
-docker exec -it ai_orchestration_mongodb mongosh -u admin -p admin123 --eval "db.version()"
+docker exec -it ai_orchestration_mongodb mongosh -u <user> -p <password> --eval "db.version()"
 # Should show MongoDB version
 ```
 
@@ -611,7 +611,7 @@ deactivate
 - attach in .env.example
 ```bash
 # MongoDB
-MONGO_URI=mongodb://admin:admin123@mongodb:27017
+MONGO_URI=mongodb://<user>:<password>@mongodb:27017
 MONGO_DB_NAME=ai_orchestration
 
 # LLM Provider (mock | openai | anthropic)
@@ -628,7 +628,7 @@ SHORT_TERM_K=10          # Recent turns to keep
 TOKEN_BUDGET=3000        # Max tokens for context
 
 # Auth
-DEV_AUTH_TOKEN=devkey
+DEV_AUTH_TOKEN=<your-token>
 ```
 
 ---

@@ -3,12 +3,13 @@
 Acceptance Criteria Testing untuk Windows.
 """
 import asyncio
+import os
 import httpx
 import json
 import sys
 
 API_BASE = "http://localhost:8000"
-AUTH = {"Authorization": "Bearer devkey"}
+AUTH = {"Authorization": f"Bearer {os.environ['DEV_AUTH_TOKEN']}"}
 
 
 class TestRunner:

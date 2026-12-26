@@ -3,11 +3,12 @@
 Seed script untuk testing context-aware behavior di Windows.
 """
 import asyncio
+import os
 import httpx
 import json
 
 API_BASE = "http://localhost:8000"
-AUTH = {"Authorization": "Bearer devkey"}
+AUTH = {"Authorization": f"Bearer {os.environ['DEV_AUTH_TOKEN']}"}
 
 
 async def stream_chat(client, session_id, user_id, prompt):

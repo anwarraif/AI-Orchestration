@@ -9,8 +9,8 @@ services:
     ports:
       - "27017:27017"
     environment:
-      MONGO_INITDB_ROOT_USERNAME: admin
-      MONGO_INITDB_ROOT_PASSWORD: admin123
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USER:?set MONGO_ROOT_USER in .env}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:?set MONGO_ROOT_PASSWORD in .env}
       MONGO_INITDB_DATABASE: ai_orchestration
     volumes:
       - mongodb_data:/data/db
@@ -34,7 +34,8 @@ services:
       - "8000:8000"
     environment:
       # MongoDB
-      MONGO_URI: mongodb://admin:admin123@mongodb:27017
+      MONGO_URI: mongodb://${MONGO_ROOT_USER}:${MONGO_ROOT_PASSWORD}@mongodb:27017
+      DEV_AUTH_TOKEN: ${DEV_AUTH_TOKEN:?set DEV_AUTH_TOKEN in .env}
       MONGO_DB_NAME: ai_orchestration
       
       # LLM Provider (change to 'openai' to use OpenAI)

@@ -7,6 +7,7 @@ from fastapi.responses import StreamingResponse
 from motor.motor_asyncio import AsyncIOMotorDatabase
 from typing import Optional, AsyncIterator
 import json
+import os
 import asyncio
 import time
 
@@ -37,7 +38,9 @@ def verify_auth(
     Raises:
         HTTPException: If unauthorized
     """
-    expected_token = "devkey"
+    expected_token = os.getenv("DEV_AUTH_TOKEN")
+    if not expected_token:
+        raise HTTPException(status_code=503, detail="Authentication is not configured")
     
     # Try header first
     if authorization:
